@@ -230,13 +230,13 @@ document.title = book.title + " — " + libName;
 $("title").textContent = book.title; $("zTitle").textContent = book.title;
 // تسجيل مشاهدة الكتاب
 if (data.site.counter) track(data.site.counter, bookPath(book), book.title);
-if (data.site.allowDownload) { const d = $("download"); d.href = book.file; d.hidden = false; }
+if (data.site.allowDownload) { const d = $("download"); d.href = book.file + (book.pv ? "?v=" + book.pv : ""); d.hidden = false; }
 if (data.site.allowPageShare !== false) { $("wsStrip").hidden = false; document.body.classList.add("ws-on"); } // قبل حساب المقاس حتى لا يغطي الزر الصفحة
 
 // ===== فتح ملف PDF =====
 let pdf;
 try {
-  const task = pdfjs.getDocument({ url: book.file, rangeChunkSize: 262144, disableAutoFetch: false });
+  const task = pdfjs.getDocument({ url: book.file + (book.pv ? "?v=" + book.pv : ""), rangeChunkSize: 262144, disableAutoFetch: false });
   task.onProgress = ({ loaded, total }) => { if (total) $("loadBar").style.width = Math.min(100, (loaded / total) * 100) + "%"; };
   pdf = await task.promise;
 } catch (e) { console.error(e); fail("تعذّر فتح الكتاب، حاول تحديث الصفحة"); throw e; }
